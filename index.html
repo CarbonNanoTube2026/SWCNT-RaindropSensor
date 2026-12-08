@@ -60,14 +60,12 @@ header.nav .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
 .hero p.lead{font-size:16.5px}
 .hero .acts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .speck{position:absolute;width:120px;height:50px;background-image:radial-gradient(#cfd2cd 3px,transparent 3.5px);background-size:16px 14px;opacity:.9}
-.collage{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:12px;height:clamp(320px,36vw,440px)}
-.collage figure{margin:0;overflow:hidden;background:#d9dcd7;position:relative}
-.collage img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);transition:filter .4s}
-.collage figure:hover img{filter:none}
-.c1 img{transform:scale(1.5)}.c3 img{transform:scale(1.35) translateX(4%)}.c2 img{transform:scale(1.1)}
-.c1{grid-row:1/3;align-self:center;height:62%;border-radius:22px}
-.c2{border-radius:70px 22px 22px 22px}.c3{border-radius:22px 22px 70px 22px}
-.collage .rc{display:grid;grid-template-rows:1fr 1fr;gap:12px}
+.collage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.collage figure{margin:0;overflow:hidden;background:#fff;position:relative;border:1px solid var(--line)}
+.collage img{width:100%;height:100%;display:block;object-fit:contain}
+.c1{grid-column:1/3;aspect-ratio:16/10;border-radius:70px 22px 22px 22px}
+.c2,.c3{aspect-ratio:16/10;border-radius:22px}.c2{background:#0b0d10}.c2 img{object-fit:cover}
+.c3{border-radius:22px 22px 70px 22px}
 .spark{position:absolute;right:-6px;bottom:-8px;width:64px;height:64px;fill:var(--lime);z-index:2}
 /* marquee */
 .mq{background:var(--g);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0}
@@ -171,7 +169,7 @@ footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 footer .brand{display:flex;align-items:center;gap:14px}footer .plate{background:#fff;border-radius:14px;padding:8px 10px}footer .plate img{height:52px;display:block}footer .lppm{height:44px;display:block}
 footer .txt{flex:1 1 320px}footer .txt b{display:block;color:#fff;font-size:15px}
 @media(max-width:900px){.links{display:none}.hero .wrap,.two,.cap,.figs{grid-template-columns:minmax(0,1fr)}.dl{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.stats div:nth-child(3){padding-left:0}.stats div:nth-child(3)::before,.stats div:nth-child(3)::after{display:none}.top .info span:nth-child(n+3){display:none}.logo small{display:none}}
-@media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr)}#chart{width:56%}#chart svg{height:70px}.lb{font-size:11.5px}.stage{aspect-ratio:4/5}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.collage{height:300px}.vbox }
+@media(max-width:600px){.dl{grid-template-columns:minmax(0,1fr)}#chart{width:56%}#chart svg{height:70px}.lb{font-size:11.5px}.stage{aspect-ratio:4/5}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mute)}.stack td:empty{display:none}.vbox }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mq div,}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -213,11 +211,9 @@ footer .txt{flex:1 1 320px}footer .txt b{display:block;color:#fff;font-size:15px
    <div class="inst"><div class="plate"><img src="logo_uin.png" alt="Logo UIN Sunan Kalijaga"></div><img class="lppm" src="logo_lppm.png" alt="LPPM, Meneliti & Mengabdi"><span>Penelitian Inovasi<br>Mahasiswa 2026</span></div>
   </div>
   <div class="collage">
-   <figure class="c1"><img src="render_top.png" alt="Tampak atas pola elektroda interdigitated"></figure>
-   <div class="rc">
-    <figure class="c2"><img src="poster.jpg" alt="Cuplikan tabung SWCNT"></figure>
-    <figure class="c3"><img src="render_iso.png" alt="Render isometrik sensing pad berlapis SWCNT"></figure>
-   </div>
+   <figure class="c1"><img src="render_top.png" alt="Tampak atas pola elektroda interdigitated: 17 jari dari bus A dan bus B"></figure>
+   <figure class="c2"><img src="poster.jpg" alt="Cuplikan tabung SWCNT armchair (6,6)"></figure>
+   <figure class="c3"><img src="render_iso.png" alt="Render isometrik sensing pad berlapis SWCNT, tampilan terurai, dan gelas dispersi"></figure>
    <svg class="spark" viewBox="0 0 64 64"><path d="M40 4c2 14 6 18 20 20-14 2-18 6-20 20-2-14-6-18-20-20 14-2 18-6 20-20zM14 34c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10z"/></svg>
   </div>
  </div>
