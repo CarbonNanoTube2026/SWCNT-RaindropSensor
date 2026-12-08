@@ -1,0 +1,35 @@
+WEBSITE COATING SWCNT SENSOR HUJAN (LPPM UIN Sunan Kalijaga)
+===========================================================
+
+Cara menjalankan
+1. Paling mudah: ekstrak ZIP, lalu klik dua kali index.html (Chrome/Edge/Firefox).
+   Three.js sudah ada di folder lib/, jadi bisa jalan tanpa internet
+   (internet hanya untuk font; tanpa internet font diganti otomatis).
+2. Lewat server lokal (opsional):
+     cd website-swcnt
+     python -m http.server 8000
+   lalu buka http://localhost:8000
+3. GitHub Pages:
+   - Buat repositori baru, unggah SEMUA isi folder website-swcnt
+     (index.html harus berada di root repositori, termasuk file .nojekyll).
+   - Settings > Pages > Source: Deploy from a branch > main, / (root) > Save.
+   - Situs muncul di https://<username>.github.io/<nama-repo>/ setelah 1-2 menit.
+   Semua file di bawah 100 MB, jadi tidak perlu Git LFS.
+4. Netlify: buka app.netlify.com/drop, seret folder website-swcnt.
+
+Struktur folder
+  index.html        halaman utama
+  app.js            animasi interaktif 6 bab
+  site.js           penampil model 3D
+  .nojekyll         agar GitHub Pages menyajikan file apa adanya
+  lib/              three.js r128, OrbitControls, ColladaLoader
+  model/            model_data.js (isi sama dengan sensing_pad_swcnt.dae)
+  media/            video MP4, GIF, render PNG, poster, logo UIN dan LPPM
+  unduhan/          .dae (SketchUp), .obj/.mtl, ZIP model, PETUNJUK.md, make_model.py
+
+Mengubah teks: edit index.html dengan editor teks apa saja.
+Mengubah ukuran model: edit parameter di unduhan/make_model.py, jalankan
+  python make_model.py folder_keluaran
+lalu ganti file .dae/.obj di unduhan/, perbarui ZIP model, dan buat ulang
+model/model_data.js dengan:
+  python -c "import json;open('model/model_data.js','w').write('window.MODEL_DAE='+json.dumps(open('unduhan/sensing_pad_swcnt.dae').read())+';')"
